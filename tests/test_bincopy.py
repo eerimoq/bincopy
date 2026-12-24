@@ -1895,6 +1895,10 @@ Data ranges:
         with open("tests/files/in.hex") as fin:
             self.assertEqual(binfile.as_microchip_hex(), fin.read())
 
+    def test_header_missing(self):
+        self.assertIsNone(bincopy.BinFile().header)
+        self.assertIsNone(bincopy.BinFile(header_encoding=None).header)
+
     def test_chunk_padding(self):
         records = (':02000004000AF0\n'
                    ':10B8440000000000000000009630000007770000B0\n')
