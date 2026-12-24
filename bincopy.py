@@ -13,7 +13,6 @@ from collections import namedtuple
 from io import StringIO
 from io import BytesIO
 
-from humanfriendly import format_size
 from argparse_addons import Integer
 from elftools.elf.elffile import ELFFile
 from elftools.elf.constants import SH_FLAGS
@@ -292,6 +291,23 @@ def pretty_ti_txt(line):
         line += ' (data)'
 
     return line
+
+
+def format_size(size):
+    """Format given size in bytes as a human readable string, using binary
+    prefixes.
+
+    """
+
+    for exponent, unit in ((4, 'TiB'), (3, 'GiB'), (2, 'MiB'), (1, 'KiB')):
+        divider = 1024 ** exponent
+
+        if size >= divider:
+            number = f'{size / divider:.2f}'.rstrip('0').rstrip('.')
+
+            return f'{number} {unit}'
+
+    return f'{size} byte' if size == 1 else f'{size} bytes'
 
 
 def comment_remover(text):
@@ -1825,7 +1841,7 @@ class BinFile:
             maximum_address = (minimum_address + size // self.word_size_bytes)
             info += 4 * ' '
             info += (f'0x{minimum_address:08x} - 0x{maximum_address:08x} '
-                     f'({format_size(size, binary=True)})\n')
+                     f'({format_size(size)})\n')
 
         return info
 

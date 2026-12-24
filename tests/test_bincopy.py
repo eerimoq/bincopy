@@ -1819,6 +1819,24 @@ Data ranges:
         bf.add_binary(data, address=address, overwrite=True)
         self.assertEqual(data, bf.as_binary(minimum_address=address, maximum_address=address+len(data)))
 
+    def test_info_sizes(self):
+        datas = [
+            (1, '1 byte'),
+            (2, '2 bytes'),
+            (1023, '1023 bytes'),
+            (1024, '1 KiB'),
+            (1536, '1.5 KiB'),
+            (10240, '10 KiB'),
+            (1048575, '1024 KiB'),
+            (1048576, '1 MiB'),
+            (1310720, '1.25 MiB')
+        ]
+
+        for size, expected in datas:
+            binfile = bincopy.BinFile()
+            binfile.add_binary(bytes(size))
+            self.assertIn(f'({expected})', binfile.info())
+
     def test_exclude_edge_cases(self):
         binfile = bincopy.BinFile()
         binfile.add_binary(b'1234', address=10)
