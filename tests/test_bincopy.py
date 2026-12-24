@@ -1895,6 +1895,15 @@ Data ranges:
         with open("tests/files/in.hex") as fin:
             self.assertEqual(binfile.as_microchip_hex(), fin.read())
 
+    def test_add_after_exclude(self):
+        binfile = bincopy.BinFile()
+        binfile.add_binary(b'\x01\x02', address=0)
+        binfile.add_binary(b'\x03\x04', address=10)
+        binfile.exclude(10, 12)
+        binfile.add_binary(b'\x05\x06', address=10)
+        self.assertEqual([tuple(segment) for segment in binfile.segments],
+                         [(0, b'\x01\x02'), (10, b'\x05\x06')])
+
     def test_chunk_padding(self):
         records = (':02000004000AF0\n'
                    ':10B8440000000000000000009630000007770000B0\n')
