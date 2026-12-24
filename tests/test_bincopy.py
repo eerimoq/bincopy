@@ -1895,6 +1895,16 @@ Data ranges:
         with open("tests/files/in.hex") as fin:
             self.assertEqual(binfile.as_microchip_hex(), fin.read())
 
+    def test_add_verilog_vmem_overwrite(self):
+        binfile = bincopy.BinFile()
+        binfile.add_verilog_vmem('@0 01 02 03 04')
+
+        with self.assertRaises(bincopy.AddDataError):
+            binfile.add_verilog_vmem('@1 AA @3 BB')
+
+        binfile.add_verilog_vmem('@1 AA @3 BB', overwrite=True)
+        self.assertEqual(binfile.as_binary(), b'\x01\xaa\x03\xbb')
+
     def test_chunk_padding(self):
         records = (':02000004000AF0\n'
                    ':10B8440000000000000000009630000007770000B0\n')
