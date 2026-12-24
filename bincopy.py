@@ -649,6 +649,11 @@ class Segments:
 
         self._list = new_list
 
+        # The current segment may be gone, or have another index.
+        if new_list:
+            self._current_segment = new_list[-1]
+            self._current_segment_index = len(new_list) - 1
+
     def chunks(self, size=32, alignment=1, padding=b''):
         """Iterate over all segments and yield chunks of the data.
         
