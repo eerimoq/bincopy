@@ -500,7 +500,7 @@ class Segment:
 
     def __eq__(self, other):
         if isinstance(other, tuple):
-            return self.address, self.data == other
+            return (self.address, self.data) == other
         elif isinstance(other, Segment):
             return ((self.minimum_address == other.minimum_address)
                     and (self.maximum_address == other.maximum_address)

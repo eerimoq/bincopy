@@ -1895,6 +1895,14 @@ Data ranges:
         with open("tests/files/in.hex") as fin:
             self.assertEqual(binfile.as_microchip_hex(), fin.read())
 
+    def test_segment_equals_tuple(self):
+        binfile = bincopy.BinFile()
+        binfile.add_binary(b'\x01\x02', address=5)
+        segment = binfile.segments[0]
+        self.assertTrue(segment == (5, b'\x01\x02'))
+        self.assertFalse(segment == (6, b'\x01\x02'))
+        self.assertFalse(segment == (5, b'\x01\x03'))
+
     def test_chunk_padding(self):
         records = (':02000004000AF0\n'
                    ':10B8440000000000000000009630000007770000B0\n')
