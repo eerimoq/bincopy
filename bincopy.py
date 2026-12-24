@@ -1084,7 +1084,8 @@ class BinFile:
                     self._segments.add(Segment(address,
                                                address + len(chunk),
                                                chunk,
-                                               self.word_size_bytes))
+                                               self.word_size_bytes),
+                                       overwrite)
 
                 address = int(word[1:], 16) * word_size_bytes
                 chunk = b''
@@ -1095,7 +1096,8 @@ class BinFile:
             self._segments.add(Segment(address,
                                        address + len(chunk),
                                        chunk,
-                                       self.word_size_bytes))
+                                       self.word_size_bytes),
+                               overwrite)
 
     def add_binary(self, data, address=0, overwrite=False):
         """Add given data at given address. Set `overwrite` to ``True`` to
