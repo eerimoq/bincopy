@@ -1697,7 +1697,7 @@ class BinFile:
             if aligned_chunk_address > line_address:
                 lines.append(format_line(line_address, line_data))
 
-                if aligned_chunk_address > line_address + 16:
+                if aligned_chunk_address > line_address + 16 // self.word_size_bytes:
                     lines.append('...')
 
                 line_address = aligned_chunk_address
