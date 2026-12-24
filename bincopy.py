@@ -853,7 +853,7 @@ class BinFile:
 
         """
 
-        if self._header_encoding is None:
+        if self._header is None or self._header_encoding is None:
             return self._header
         else:
             return self._header.decode(self._header_encoding)
