@@ -1895,6 +1895,14 @@ Data ranges:
         with open("tests/files/in.hex") as fin:
             self.assertEqual(binfile.as_microchip_hex(), fin.read())
 
+    def test_hexdump_gap_word_size_16(self):
+        binfile = bincopy.BinFile(word_size_bits=16)
+        binfile.add_binary(16 * b'a', address=0)
+        binfile.add_binary(16 * b'b', address=16)
+        lines = binfile.as_hexdump().splitlines()
+        self.assertEqual([line[:8] for line in lines],
+                         ['00000000', '...', '00000010'])
+
     def test_chunk_padding(self):
         records = (':02000004000AF0\n'
                    ':10B8440000000000000000009630000007770000B0\n')
