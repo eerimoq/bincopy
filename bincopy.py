@@ -399,7 +399,7 @@ class Segment:
         if chunk_offset != 0:
             first_chunk_size = (alignment - chunk_offset)
             yield Segment(address,
-                          address + size,
+                          address + min(first_chunk_size, len(data)),
                           data[:first_chunk_size],
                           self.word_size_bytes)
             address += first_chunk_size
@@ -409,7 +409,7 @@ class Segment:
 
         for offset in range(0, len(data), size):
             yield Segment(address + offset,
-                          address + offset + size,
+                          address + min(offset + size, len(data)),
                           data[offset:offset + size],
                           self.word_size_bytes)
 
